@@ -28,11 +28,7 @@ publish: true
 
 ---
 
-[
-
 ![](../../assets/clips/what-seven-years-at-airbnb-taught-me-about-building-a-business/https%253A%252F%252Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%252Fpublic%252Fimages%252F9433a380-7255-4054-acb7-afae7b3d1165_3103x1813.png)
-
-](https://substackcdn.com/image/fetch/$s_!yFro!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F9433a380-7255-4054-acb7-afae7b3d1165_3103x1813.png)
 
 ###### Tips for new employees, painted on the walls during a hackathon. Mural: Andrea Nguyen, Jeany Ngo, Katie Chen
 
@@ -49,11 +45,7 @@ How did Airbnb create a strong culture? Three key ingredients:
 - **Founders obsessed with culture.** [See Exhibit A](https://medium.com/@bchesky/dont-fuck-up-the-culture-597cde9ee9d4) and [Exhibit B](https://www.youtube.com/watch?v=RfWgVWGEuGE). This is fundamental, especially as you scale. It influences who your first few hires are (who co-create the culture) and the values you model (knowingly or unknowingly).
 - **A strong sense of self.** Airbnb did this through a codified set of core values created by a small task force about three years in. Airbnb uses these core values when measuring success (are we achieving our mission?),hiring (a core values interview group vets all candidates), evaluating performance (it’s baked into the peer-review process), and looking at large deals. Everyone at the company can recount the values verbatim.
 - **Rituals.** Cookie time Tuesdays. New hire tea time. Hosted bar. Human tunnels. Fun facts. Silly but regular rituals create space for employees to strengthen bonds and bring joy to the workplace. Don’t overthink your rituals; experiment and see what sticks.
-[
-
 ![](../../assets/clips/what-seven-years-at-airbnb-taught-me-about-building-a-business/https%253A%252F%252Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%252Fpublic%252Fimages%252F982a7559-8de6-44e9-9866-39a3e62bddee_1599x2133.jpeg)
-
-](https://substackcdn.com/image/fetch/$s_!ucqX!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F982a7559-8de6-44e9-9866-39a3e62bddee_1599x2133.jpeg)
 
 Here’s an [excellent video](https://www.youtube.com/watch?v=RfWgVWGEuGE) to help you get started in building your own culture and values.
 
@@ -91,11 +83,7 @@ A variation of Amazon’s [working backward methodology](https://www.quora.com/W
 
 *Snow White* was one of the first films to use the technique of storyboards, and thus the team developed a set of storyboards of the ideal guest and host experience, identifying key emotional moments along that journey. These storyboards quickly became a key tool in identifying our biggest gaps and opportunities, and informed the early company strategy. You can read more [here](https://techcrunch.com/2012/07/18/airbnb-brian-chesky-snow-white/) and [here](https://www.fastcompany.com/3002813/how-snow-white-helped-airbnbs-mobile-mission), and watch this [great video](https://www.youtube.com/watch?v=nT7Irq8YuSo) of the team discussing the process.
 
-[
-
 ![](../../assets/clips/what-seven-years-at-airbnb-taught-me-about-building-a-business/https%253A%252F%252Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%252Fpublic%252Fimages%252F8a00a863-041a-4056-ad0c-77549bd837ed_2400x1024.jpeg)
-
-](https://substackcdn.com/image/fetch/$s_!rLlG!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F8a00a863-041a-4056-ad0c-77549bd837ed_2400x1024.jpeg)
 
 A more recent example was when we wanted to make it easier for guests to book a home on Airbnb. The process at that point had many steps, including a waiting period while the host reviewed the request. Instead of spending months or years micro-optimizing individual parts of the funnel, we stepped back and explored what the ideal booking experience would look like.
 
@@ -118,11 +106,7 @@ There are a number of key ingredients to successful org design:
 - **Optimize for dedicated cross-functional teams with a clear mandate.** In my experience, this is the single most impactful thing leaders can do when setting up a team. You want self-contained teams that can move autonomously toward an agreed-upon goal. Any missing resource (designer, DS, budget), additional cross-team dependency, or conflicting surface area cuts the team’s impact immensely. (This is often invisible until later.) Minimize the number of times a team will need to meet with or wait for another team. Well-functioning teams feel like a black box that outputs regular updates and amazing work.
 - **Get the goals right.** A lot has been said about goals (for example, [SMART goals](https://www.mindtools.com/pages/article/smart-goals.htm) and [OKRs](https://www.ted.com/talks/john_doerr_why_the_secret_to_success_is_setting_the_right_goals?language=en)), but I think teams still underestimate the power of getting goals right. Setting the right goal can be the difference between incredible progress and unending churn. Goals should 1) be limited in number — ideally just one or two, 2) have quick feedback loops that allow you to see impact immediately, 3) be directly connected to top-line business growth, 4) be easily understood, and 5) be uncomfortable.
 - **Be aware that there is no perfect org design.** At Airbnb, I went through almost a dozen reorgs. I’ve never seen a single org plan that addressed every issue and made everyone happy. Make sure you’re addressing the biggest pain points, future-proofing it as much as you can, and then move forward. The plan will have flaws, like overlapping product ownership, two teams with the same key metric, or a team owning far too much. Note the flaws and put systems in place to work around them. Set expectations that the org will change again in the future.
-[
-
 ![](../../assets/clips/what-seven-years-at-airbnb-taught-me-about-building-a-business/https%253A%252F%252Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%252Fpublic%252Fimages%252Fc47b2390-f57a-4ecb-a110-68ebf1c869aa_1600x1200.jpeg)
-
-](https://substackcdn.com/image/fetch/$s_!WMJB!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2Fc47b2390-f57a-4ecb-a110-68ebf1c869aa_1600x1200.jpeg)
 
 ###### “Use Your Voice”, by Shantell Martin, drawn free-hand over the course of a day at Airbnb HQ
 
@@ -165,11 +149,7 @@ Thinking back to what Joe suggested to that one designer many years ago, Airbnb 
 - Build autonomous units with well-defined goals and get out of the way.
 - Ask: Can I be bolder, better, more productive? Can I set the bar higher?
 - Focus. Focus. Focus.
-[
-
 ![](../../assets/clips/what-seven-years-at-airbnb-taught-me-about-building-a-business/https%253A%252F%252Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%252Fpublic%252Fimages%252Fbaa9ad88-399e-4704-a0fc-4b6a9759d413_1600x1200.jpeg)
-
-](https://substackcdn.com/image/fetch/$s_!eqk2!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2Fbaa9ad88-399e-4704-a0fc-4b6a9759d413_1600x1200.jpeg)
 
 ---
 

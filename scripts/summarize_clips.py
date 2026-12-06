@@ -102,6 +102,15 @@ def build_source_header(fm: dict) -> str:
     return " · ".join(parts)
 
 
+def unwrap_multiline_image_links(text: str) -> str:
+    """Unwrap broken Substack/clipper multi-line `[\\n\\n![](img)\\n\\n](url)` image wrappers."""
+    return re.sub(
+        r"\[\s*\n+\s*(!\[[^\]]*\]\([^)]+\))\s*\n+\s*\]\([^)]+\)",
+        r"\1",
+        text,
+    )
+
+
 def split_frontmatter(text: str):
     m = re.match(r"^---\s*\n(.*?)\n---\s*\n?(.*)$", text, re.S)
     if not m:
@@ -141,6 +150,11 @@ def main():
             continue
 
         raw = md_path.read_text(encoding="utf-8", errors="ignore")
+        cleaned_raw = unwrap_multiline_image_links(raw)
+        if cleaned_raw != raw:
+            raw = cleaned_raw
+            md_path.write_text(raw, encoding="utf-8")
+            updated_files += 1
         fm_raw, fm, body = split_frontmatter(raw)
         if MARKER in body:
             continue
