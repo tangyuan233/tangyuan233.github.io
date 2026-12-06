@@ -1,8 +1,10 @@
-import { FullSlug, isFolderPath, resolveRelative } from "../util/path"
+import readingTime from "reading-time"
+import { isFolderPath, resolveRelative } from "../util/path"
 import { QuartzPluginData } from "../plugins/vfile"
 import { Date, getDate } from "./Date"
 import { QuartzComponent, QuartzComponentProps } from "./types"
 import { GlobalConfiguration } from "../cfg"
+import { formatExcerpt } from "./PaperHome"
 
 export type SortFn = (f1: QuartzPluginData, f2: QuartzPluginData) => number
 
@@ -64,51 +66,80 @@ export const PageList: QuartzComponent = ({ cfg, fileData, allFiles, limit, sort
     list = list.slice(0, limit)
   }
 
-  return (
-    <ul class="section-ul">
-      {list.map((page) => {
-        const title = page.frontmatter?.title
-        const tags = page.frontmatter?.tags ?? []
+  const folders = list
+    .filter((page) => isFolderPath(page.slug ?? ""))
+    .sort((a, b) => {
+      const aTitle = a.frontmatter?.title ?? a.slug ?? ""
+      const bTitle = b.frontmatter?.title ?? b.slug ?? ""
+      if (/^\d{4}$/.test(aTitle) && /^\d{4}$/.test(bTitle)) {
+        return bTitle.localeCompare(aTitle)
+      }
+      return aTitle.localeCompare(bTitle, "zh-CN", { numeric: true })
+    })
+  const articles = list.filter((page) => !isFolderPath(page.slug ?? ""))
 
-        return (
-          <li class="section-li">
-            <div class="section">
-              <p class="meta">
-                {page.dates && <Date date={getDate(cfg, page)!} locale={cfg.locale} />}
-              </p>
-              <div class="desc">
-                <h3>
-                  <a href={resolveRelative(fileData.slug!, page.slug!)} class="internal">
-                    {title}
-                  </a>
-                </h3>
-              </div>
-              <ul class="tags">
-                {tags.map((tag) => (
-                  <li>
-                    <a
-                      class="internal tag-link"
-                      href={resolveRelative(fileData.slug!, `tags/${tag}` as FullSlug)}
-                    >
-                      {tag}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </li>
-        )
-      })}
-    </ul>
+  return (
+    <div class="paper-list-wrap">
+      {folders.length > 0 && (
+        <div class="folder-chips">
+          {folders.map((folder) => (
+            <a
+              href={resolveRelative(fileData.slug!, folder.slug!)}
+              class="internal folder-chip"
+            >
+              <span>{folder.frontmatter?.title ?? folder.slug}</span>
+              <span class="folder-chip-arrow">→</span>
+            </a>
+          ))}
+        </div>
+      )}
+      {articles.length > 0 && (
+        <div class="post-entries">
+          {articles.map((page) => {
+            const title = page.frontmatter?.title ?? page.slug
+            const tags = page.frontmatter?.tags ?? []
+            const excerpt = formatExcerpt(page, 145)
+            const author =
+              typeof page.frontmatter?.author === "string" ? page.frontmatter.author.trim() : ""
+            const minutes = page.text
+              ? Math.max(1, Math.ceil(readingTime(page.text).minutes))
+              : null
+            const href = resolveRelative(fileData.slug!, page.slug!)
+
+            return (
+              <article class="post-entry">
+                <header class="entry-header">
+                  <h2>{title}</h2>
+                </header>
+                {excerpt && (
+                  <div class="entry-content">
+                    <p>{excerpt}</p>
+                  </div>
+                )}
+                <footer class="entry-footer">
+                  {page.dates && (
+                    <span>
+                      <Date date={getDate(cfg, page)!} locale={cfg.locale} />
+                    </span>
+                  )}
+                  {minutes && <span>{minutes} 分钟阅读</span>}
+                  {author && author !== "L.Tang" && <span>{author}</span>}
+                  {tags.length > 0 && (
+                    <span class="entry-tags">
+                      {tags.slice(0, 3).map((tag) => (
+                        <span class="entry-tag">#{tag}</span>
+                      ))}
+                    </span>
+                  )}
+                </footer>
+                <a class="entry-link internal" aria-label={title} href={href}></a>
+              </article>
+            )
+          })}
+        </div>
+      )}
+    </div>
   )
 }
 
-PageList.css = `
-.section h3 {
-  margin: 0;
-}
-
-.section > .tags {
-  margin: 0;
-}
-`
+PageList.css = ``

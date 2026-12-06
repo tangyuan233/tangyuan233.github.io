@@ -1,8 +1,3 @@
 ---
-title: L.Tang's Garden
+title: L.Tang's Log
 ---
-
-欢迎来到这里。这个小站收纳两类内容：
-
-- **[[Writing/index|Writing · 个人写作]]**：我自己写下的思考、研究笔记与随笔。
-- **[[Clips/index|Clips · 精选剪藏]]**：互联网的记忆比你想的短——这里保存我觉得值得反复重读的文章，并附有自动生成的 AI 摘要与客观性检查。

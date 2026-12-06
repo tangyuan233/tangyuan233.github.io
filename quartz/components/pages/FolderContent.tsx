@@ -36,58 +36,42 @@ export default ((opts?: Partial<FolderContentOptions>) => {
       return null
     }
 
-    const allPagesInFolder: QuartzPluginData[] =
-      folder.children
-        .map((node) => {
-          // regular file, proceed
-          if (node.data) {
-            return node.data
-          }
+    const collectNestedPages = (node: typeof folder): QuartzPluginData[] => {
+      const results: QuartzPluginData[] = []
+      for (const child of node.children) {
+        if (child.data && !child.isFolder) {
+          results.push(child.data)
+        } else if (child.isFolder) {
+          results.push(...collectNestedPages(child))
+        }
+      }
+      return results
+    }
 
-          if (node.isFolder && options.showSubfolders) {
-            // folders that dont have data need synthetic files
-            const getMostRecentDates = (): QuartzPluginData["dates"] => {
-              let maybeDates: QuartzPluginData["dates"] | undefined = undefined
-              for (const child of node.children) {
-                if (child.data?.dates) {
-                  // compare all dates and assign to maybeDates if its more recent or its not set
-                  if (!maybeDates) {
-                    maybeDates = { ...child.data.dates }
-                  } else {
-                    if (child.data.dates.created > maybeDates.created) {
-                      maybeDates.created = child.data.dates.created
-                    }
-
-                    if (child.data.dates.modified > maybeDates.modified) {
-                      maybeDates.modified = child.data.dates.modified
-                    }
-
-                    if (child.data.dates.published > maybeDates.published) {
-                      maybeDates.published = child.data.dates.published
-                    }
-                  }
-                }
-              }
-              return (
-                maybeDates ?? {
-                  created: new Date(),
-                  modified: new Date(),
-                  published: new Date(),
-                }
-              )
+    const subfolderEntries: QuartzPluginData[] = options.showSubfolders
+      ? folder.children
+          .filter((node) => node.isFolder)
+          .map((node) => {
+            if (node.data) {
+              return node.data
             }
-
             return {
               slug: node.slug,
-              dates: getMostRecentDates(),
               frontmatter: {
                 title: node.displayName,
                 tags: [],
               },
             }
-          }
-        })
-        .filter((page) => page !== undefined) ?? []
+          })
+      : []
+
+    const directArticles: QuartzPluginData[] = folder.children
+      .filter((node) => !node.isFolder && node.data)
+      .map((node) => node.data!)
+
+    const nestedArticles = directArticles.length > 0 ? directArticles : collectNestedPages(folder)
+    const allPagesInFolder: QuartzPluginData[] = [...subfolderEntries, ...nestedArticles]
+    const articleCount = nestedArticles.length
     const cssClasses: string[] = fileData.frontmatter?.cssclasses ?? []
     const classes = cssClasses.join(" ")
     const listProps = {
@@ -107,10 +91,8 @@ export default ((opts?: Partial<FolderContentOptions>) => {
         <article class={classes}>{content}</article>
         <div class="page-listing">
           {options.showFolderCount && (
-            <p>
-              {i18n(cfg.locale).pages.folderContent.itemsUnderFolder({
-                count: allPagesInFolder.length,
-              })}
+            <p class="folder-count">
+              共 {articleCount} 篇文章
             </p>
           )}
           <div>
