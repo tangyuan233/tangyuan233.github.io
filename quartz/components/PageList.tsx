@@ -115,15 +115,15 @@ export const PageList: QuartzComponent = ({ cfg, fileData, allFiles, limit, sort
 
             return (
               <article class="post-entry">
-                <header class="entry-header">
+                <div class="entry-header">
                   <h2>{title}</h2>
-                </header>
+                </div>
                 {excerpt && (
                   <div class="entry-content">
                     <p>{excerpt}</p>
                   </div>
                 )}
-                <footer class="entry-footer">
+                <div class="entry-footer">
                   {d && <span>{formatIsoDate(d)}</span>}
                   {minutes && <span>{minutes} min</span>}
                   {tags.length > 0 && (
@@ -133,7 +133,7 @@ export const PageList: QuartzComponent = ({ cfg, fileData, allFiles, limit, sort
                       ))}
                     </span>
                   )}
-                </footer>
+                </div>
                 <a class="entry-link internal" aria-label={title} href={href}></a>
               </article>
             )

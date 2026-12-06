@@ -1,31 +1,49 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
 
-// Shared top navbar + footer across all pages (PaperMod single-column layout)
+const leftSidebar = [
+  Component.Flex({
+    components: [
+      { Component: Component.PageTitle(), grow: true },
+      { Component: Component.Darkmode() },
+    ],
+    gap: "0.5rem",
+  }),
+  Component.Search(),
+  Component.Explorer({
+    title: "Index",
+    folderDefaultState: "open",
+    folderClickBehavior: "link",
+    useSavedState: true,
+    filterFn: (node) =>
+      node.slugSegment !== "tags" &&
+      node.slugSegment !== "assets" &&
+      node.slugSegment !== "System",
+    sortFn: (a, b) => {
+      const topOrder: Record<string, number> = { Writing: 0, Topics: 1, Clips: 2, Cabinet: 3 }
+      if (a.slugSegment in topOrder && b.slugSegment in topOrder) {
+        return topOrder[a.slugSegment] - topOrder[b.slugSegment]
+      }
+      if (/^\d{4}$/.test(a.slugSegment) && /^\d{4}$/.test(b.slugSegment)) {
+        return b.slugSegment.localeCompare(a.slugSegment)
+      }
+      if (!a.isFolder && b.isFolder) return 1
+      if (a.isFolder && !b.isFolder) return -1
+      return a.displayName.localeCompare(b.displayName, "zh-CN", { numeric: true })
+    },
+  }),
+]
+
+// Shared layout: 2-column mdBook left sidebar + PaperMod centered main column (no right sidebar)
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
-  header: [
-    Component.Flex({
-      components: [
-        { Component: Component.PageTitle() },
-        { Component: Component.Darkmode() },
-      ],
-      gap: "0.55rem",
-    }),
-    Component.Flex({
-      components: [
-        { Component: Component.PaperNavLinks() },
-        { Component: Component.Search() },
-      ],
-      gap: "1rem",
-    }),
-  ],
+  header: [],
   afterBody: [
     Component.ConditionalRender({
       component: Component.PaperHome({
         title: "Hi there!",
         subtitle: "May the force be with you.",
-        clipsLimit: 10,
+        clipsLimit: 18,
       }),
       condition: (page) => page.fileData.slug === "index",
     }),
@@ -48,7 +66,7 @@ export const sharedPageComponents: SharedLayout = {
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
     Component.ConditionalRender({
-      component: Component.Breadcrumbs({ rootName: "首页" }),
+      component: Component.Breadcrumbs({ rootName: "Home" }),
       condition: (page) => page.fileData.slug !== "index",
     }),
     Component.ConditionalRender({
@@ -68,16 +86,16 @@ export const defaultContentPageLayout: PageLayout = {
       condition: (page) => page.fileData.slug !== "index",
     }),
   ],
-  left: [],
+  left: leftSidebar,
   right: [],
 }
 
 // Folder & Tag list pages
 export const defaultListPageLayout: PageLayout = {
   beforeBody: [
-    Component.Breadcrumbs({ rootName: "首页" }),
+    Component.Breadcrumbs({ rootName: "Home" }),
     Component.ArticleTitle(),
   ],
-  left: [],
+  left: leftSidebar,
   right: [],
 }

@@ -74,13 +74,11 @@ export default ((opts?: Options) => {
     return (
       <div class="paper-home">
         <section class="home-info">
-          <header class="home-info-header">
-            <h1>{heroTitle}</h1>
-          </header>
-          <div class="home-info-content">
-            <p>{heroSubtitle}</p>
-          </div>
-          <footer class="home-info-footer">
+          <div class="home-info-top">
+            <div class="home-info-text">
+              <h1>{heroTitle}</h1>
+              <p>{heroSubtitle}</p>
+            </div>
             <div class="social-icons">
               <a
                 href="https://x.com/TangThree"
@@ -141,7 +139,7 @@ export default ((opts?: Options) => {
                 </svg>
               </a>
             </div>
-          </footer>
+          </div>
         </section>
 
         {writingPages.length > 0 && (
@@ -158,7 +156,7 @@ export default ((opts?: Options) => {
             <div class="post-entries">
               {writingPages.slice(0, 5).map((page) => {
                 const title = page.frontmatter?.title ?? page.slug
-                const excerpt = formatExcerpt(page, 130)
+                const excerpt = formatExcerpt(page, 120)
                 const minutes = page.text
                   ? Math.max(1, Math.ceil(readingTime(page.text).minutes))
                   : null
@@ -167,18 +165,18 @@ export default ((opts?: Options) => {
 
                 return (
                   <article class="post-entry">
-                    <header class="entry-header">
+                    <div class="entry-header">
                       <h2>{title}</h2>
-                    </header>
+                    </div>
                     {excerpt && (
                       <div class="entry-content">
                         <p>{excerpt}</p>
                       </div>
                     )}
-                    <footer class="entry-footer">
+                    <div class="entry-footer">
                       {d && <span>{formatIsoDate(d)}</span>}
                       {minutes && <span>{minutes} min</span>}
-                    </footer>
+                    </div>
                     <a class="entry-link internal" aria-label={title} href={href}></a>
                   </article>
                 )
