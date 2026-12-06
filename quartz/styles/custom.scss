@@ -757,7 +757,11 @@ article.popover-hint {
 }
 
 // AI Summary Callout — Ultra-Restrained Monochrome Blockquote Style
-blockquote.callout {
+blockquote.callout,
+blockquote.callout[data-callout] {
+  --color: var(--pm-secondary) !important;
+  --border: var(--pm-tertiary) !important;
+  --bg: var(--pm-callout-bg) !important;
   background-color: var(--pm-callout-bg) !important;
   border: none !important;
   border-left: 2px solid var(--pm-tertiary) !important;
@@ -772,8 +776,17 @@ blockquote.callout {
     padding: 0.1rem 0 0.3rem 0 !important;
     gap: 6px;
 
+    .callout-title-inner,
+    .callout-title-inner p {
+      color: var(--pm-secondary) !important;
+    }
+
     .callout-icon {
       display: none !important;
+    }
+
+    .fold-callout-icon {
+      --color: var(--pm-secondary) !important;
     }
   }
 

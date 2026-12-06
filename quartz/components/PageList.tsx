@@ -60,7 +60,7 @@ export const PageList: QuartzComponent = ({ cfg, fileData, allFiles, limit, sort
     .sort((a, b) => {
       const aTitle = a.frontmatter?.title ?? a.slug ?? ""
       const bTitle = b.frontmatter?.title ?? b.slug ?? ""
-      if (/^\d{4}$/.test(aTitle) && /^\d{4}$/.test(bTitle)) {
+      if (/^\d{4}(-\d{2})?$/.test(aTitle) && /^\d{4}(-\d{2})?$/.test(bTitle)) {
         return bTitle.localeCompare(aTitle)
       }
       return aTitle.localeCompare(bTitle, "zh-CN", { numeric: true })

@@ -24,7 +24,7 @@ const leftSidebar = [
       if (a.slugSegment in topOrder && b.slugSegment in topOrder) {
         return topOrder[a.slugSegment] - topOrder[b.slugSegment]
       }
-      if (/^\d{4}$/.test(a.slugSegment) && /^\d{4}$/.test(b.slugSegment)) {
+      if (/^\d{4}(-\d{2})?$/.test(a.slugSegment) && /^\d{4}(-\d{2})?$/.test(b.slugSegment)) {
         return b.slugSegment.localeCompare(a.slugSegment)
       }
       if (!a.isFolder && b.isFolder) return 1
