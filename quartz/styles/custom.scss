@@ -1,8 +1,8 @@
 @use "./base.scss";
 
 // ============================================================================
-// PaperMod Theme for Quartz 4
-// Single-column editorial layout inspired by Hugo PaperMod
+// PaperMod + Restrained Clip Theme for Quartz 4
+// Crisp single-column layout, tight spacing, monochrome restraint
 // ============================================================================
 
 :root,
@@ -12,10 +12,10 @@
   --pm-primary: #1e1e1e;
   --pm-secondary: #6c6c6c;
   --pm-tertiary: #d4d4d4;
-  --pm-content: #1f1f1f;
-  --pm-border: #e9e9e9;
-  --pm-code-bg: #f0f0f0;
-  --pm-badge-bg: #f2f2f2;
+  --pm-content: #222222;
+  --pm-border: #e8e8e8;
+  --pm-code-bg: #eeeeee;
+  --pm-callout-bg: rgba(0, 0, 0, 0.02);
 }
 
 :root[saved-theme="dark"] {
@@ -23,11 +23,11 @@
   --pm-entry: #2e2e33;
   --pm-primary: #dadadb;
   --pm-secondary: #9b9c9d;
-  --pm-tertiary: #45464a;
-  --pm-content: #c4c4c5;
-  --pm-border: #38393e;
+  --pm-tertiary: #46474c;
+  --pm-content: #c8c8ca;
+  --pm-border: #34353a;
   --pm-code-bg: #27282d;
-  --pm-badge-bg: #37383e;
+  --pm-callout-bg: rgba(255, 255, 255, 0.025);
 }
 
 html {
@@ -44,11 +44,11 @@ body {
 }
 
 // ----------------------------------------------------------------------------
-// 1. Single-Column Centered Grid (True PaperMod Layout)
+// 1. Single-Column Centered Grid (Tight Top & Bottom Whitespace)
 // ----------------------------------------------------------------------------
 
 .page {
-  max-width: 780px;
+  max-width: 760px;
   margin: 0 auto;
 
   & > #quartz-body {
@@ -77,15 +77,15 @@ body {
     & footer {
       width: 100%;
       max-width: 100%;
-      margin: 3.5rem auto 2.5rem;
-      padding-top: 1.5rem;
+      margin: 2rem auto 1.25rem;
+      padding-top: 1rem;
       border-top: 1px solid var(--pm-border);
       text-align: center;
       opacity: 1;
 
       p {
         margin: 0;
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         color: var(--pm-secondary);
       }
 
@@ -103,7 +103,7 @@ body {
 }
 
 // ----------------------------------------------------------------------------
-// 2. Top Navbar (PaperMod Header)
+// 2. Top Navbar (Compact PaperMod Header)
 // ----------------------------------------------------------------------------
 
 .page-header {
@@ -115,9 +115,10 @@ header {
   flex-direction: row !important;
   align-items: center !important;
   justify-content: space-between !important;
-  margin: 0 0 1.75rem 0 !important;
-  padding: 1.5rem 0 0.9rem 0;
-  gap: 1rem !important;
+  margin: 0 0 1rem 0 !important;
+  padding: 1rem 0 0.7rem 0;
+  border-bottom: 1px solid var(--pm-border);
+  gap: 0.75rem !important;
   flex-wrap: wrap;
 
   .flex-component {
@@ -125,7 +126,7 @@ header {
   }
 
   .page-title {
-    font-size: 1.4rem !important;
+    font-size: 1.3rem !important;
     font-weight: 700 !important;
     letter-spacing: -0.02em;
     line-height: 1.2;
@@ -138,23 +139,23 @@ header {
       border: none;
       background: transparent;
       &:hover {
-        opacity: 0.8;
+        opacity: 0.78;
       }
     }
   }
 
   .darkmode {
-    width: 19px;
-    height: 19px;
+    width: 18px;
+    height: 18px;
     margin: 0 0 0 2px;
-    opacity: 0.72;
+    opacity: 0.7;
     transition: opacity 0.15s ease;
     &:hover {
       opacity: 1;
     }
     svg {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       fill: var(--pm-primary);
     }
   }
@@ -163,25 +164,25 @@ header {
 .paper-nav-links {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.15rem;
 
   .paper-nav-link {
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: 500;
-    color: var(--pm-primary);
+    color: var(--pm-secondary);
     background: transparent !important;
-    padding: 0.15rem 0 !important;
+    padding: 0.1rem 0 !important;
     border-radius: 0 !important;
-    line-height: 1.5 !important;
-    border-bottom: 2px solid transparent;
-    transition: border-color 0.15s ease, opacity 0.15s ease;
+    line-height: 1.4 !important;
+    border-bottom: 1.5px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
 
     &:hover {
       color: var(--pm-primary);
-      opacity: 0.72;
     }
 
     &.active {
+      color: var(--pm-primary);
       font-weight: 600;
       border-bottom-color: var(--pm-primary);
     }
@@ -197,8 +198,8 @@ header .search {
     background-color: transparent !important;
     border: 1px solid var(--pm-border);
     border-radius: 6px;
-    height: 1.95rem;
-    padding: 0 0.6rem;
+    height: 1.8rem;
+    padding: 0 0.55rem;
     color: var(--pm-secondary);
     transition: border-color 0.15s ease, color 0.15s ease;
 
@@ -208,15 +209,15 @@ header .search {
     }
 
     & > p {
-      font-size: 0.82rem;
-      font-weight: 500;
+      font-size: 0.8rem;
+      font-weight: 400;
       color: inherit;
     }
 
     & svg {
-      width: 14px;
-      min-width: 14px;
-      margin: 0 0.35rem 0 0;
+      width: 13px;
+      min-width: 13px;
+      margin: 0 0.3rem 0 0;
       .search-path {
         stroke: currentColor;
       }
@@ -225,7 +226,7 @@ header .search {
 }
 
 // ----------------------------------------------------------------------------
-// 3. Homepage Hero & Section Headers
+// 3. Homepage Hero & Section Headers (Tight, Restrained)
 // ----------------------------------------------------------------------------
 
 body[data-slug="index"] {
@@ -236,75 +237,67 @@ body[data-slug="index"] {
 }
 
 .paper-home {
-  margin-top: 0.5rem;
+  margin-top: 0;
 }
 
 .home-info {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 180px;
-  margin: 0.5rem 0 2.5rem 0;
-  padding: 0.75rem 0;
+  margin: 0.25rem 0 1.6rem 0;
+  padding: 0.4rem 0 0.2rem 0;
 
   .home-info-header h1 {
-    font-size: 2.15rem;
+    font-size: 1.85rem;
     font-weight: 700;
     line-height: 1.25;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
     color: var(--pm-primary);
-    margin: 0 0 0.75rem 0;
+    margin: 0 0 0.4rem 0;
   }
 
   .home-info-content p {
-    font-size: 1rem;
-    line-height: 1.65;
+    font-size: 0.95rem;
+    line-height: 1.55;
     color: var(--pm-secondary);
-    margin: 0 0 1.25rem 0;
+    margin: 0 0 0.85rem 0;
   }
 }
 
 .social-icons {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.9rem;
 
   a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: var(--pm-primary);
-    opacity: 0.8;
-    transition: opacity 0.15s ease, transform 0.15s ease;
+    color: var(--pm-secondary);
+    transition: color 0.15s ease;
     background: transparent !important;
     padding: 2px;
 
     &:hover {
-      opacity: 1;
-      transform: translateY(-1px);
+      color: var(--pm-primary);
     }
 
     svg {
-      width: 22px;
-      height: 22px;
+      width: 19px;
+      height: 19px;
     }
   }
 }
 
 .paper-section {
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.75rem;
 }
 
 .paper-section-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin-bottom: 0.9rem;
-  padding: 0 2px;
+  margin-bottom: 0.65rem;
 
   .paper-section-label {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -312,8 +305,8 @@ body[data-slug="index"] {
   }
 
   .paper-section-more {
-    font-size: 0.84rem;
-    font-weight: 500;
+    font-size: 0.82rem;
+    font-weight: 400;
     color: var(--pm-secondary);
     background: transparent !important;
     padding: 0 !important;
@@ -324,55 +317,49 @@ body[data-slug="index"] {
 }
 
 // ----------------------------------------------------------------------------
-// 4. PaperMod Post Entry Cards (Homepage + Folder/Tag Lists)
+// 4. Writing Cards (Compact PaperMod Entry Cards)
 // ----------------------------------------------------------------------------
 
 .post-entries {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
 .post-entry {
   position: relative;
-  padding: 22px 24px;
+  padding: 16px 20px;
   background: var(--pm-entry);
-  border-radius: 8px;
+  border-radius: 7px;
   border: 1px solid var(--pm-border);
-  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease;
 
   &:hover {
     border-color: var(--pm-tertiary);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-  }
-
-  &:active {
-    transform: scale(0.992);
   }
 
   .entry-header {
     display: block !important;
-    margin: 0 0 8px 0 !important;
+    margin: 0 0 5px 0 !important;
     padding: 0 !important;
 
     h2 {
-      font-size: 1.25rem;
-      font-weight: 700;
+      font-size: 1.12rem;
+      font-weight: 600;
       line-height: 1.38;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.01em;
       color: var(--pm-primary);
       margin: 0;
     }
   }
 
   .entry-content {
-    margin: 6px 0 0 0;
+    margin: 4px 0 0 0;
 
     p {
       margin: 0;
-      font-size: 0.9rem;
-      line-height: 1.65;
+      font-size: 0.88rem;
+      line-height: 1.6;
       color: var(--pm-secondary);
       overflow: hidden;
       display: -webkit-box;
@@ -382,32 +369,22 @@ body[data-slug="index"] {
   }
 
   .entry-footer {
-    margin-top: 12px;
-    font-size: 0.8rem;
+    margin-top: 9px;
+    font-size: 0.78rem;
     color: var(--pm-secondary);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.35rem 0;
 
     & > span:not(:last-child)::after {
       content: "·";
-      margin: 0 0.48rem;
-      opacity: 0.65;
-    }
-
-    .entry-badge {
-      font-size: 0.74rem;
-      padding: 1px 7px;
-      border-radius: 4px;
-      background: var(--pm-badge-bg);
-      color: var(--pm-secondary);
-      font-weight: 500;
+      margin: 0 0.45rem;
+      opacity: 0.6;
     }
 
     .entry-tags {
       display: inline-flex;
-      gap: 0.4rem;
+      gap: 0.35rem;
       .entry-tag {
         font-size: 0.76rem;
         color: var(--pm-secondary);
@@ -421,77 +398,96 @@ body[data-slug="index"] {
     z-index: 1;
     background: transparent !important;
     padding: 0 !important;
-    border-radius: 8px !important;
+    border-radius: 7px !important;
   }
 }
 
-.paper-more-wrap {
-  margin-top: 1.25rem;
-  text-align: center;
+// ----------------------------------------------------------------------------
+// 5. Clips Chronological List (mdBook-style Clean & Restrained)
+// ----------------------------------------------------------------------------
 
-  .paper-more-btn {
-    display: inline-block;
-    padding: 0.55rem 1.25rem !important;
-    font-size: 0.88rem;
-    font-weight: 500;
+.clip-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.clip-list-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  padding: 0.42rem 0;
+  border-bottom: 1px solid var(--pm-border);
+  line-height: 1.5;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .clip-date {
+    flex-shrink: 0;
+    font-family: var(--codeFont), ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.82rem;
+    color: var(--pm-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .clip-link {
+    font-size: 0.94rem;
+    font-weight: 450;
     color: var(--pm-primary);
-    background: var(--pm-entry) !important;
-    border: 1px solid var(--pm-border);
-    border-radius: 999px !important;
-    transition: border-color 0.15s ease, transform 0.12s ease;
+    background: transparent !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    line-height: 1.5 !important;
+    transition: opacity 0.15s ease;
 
     &:hover {
-      border-color: var(--pm-tertiary);
-      transform: translateY(-1px);
+      opacity: 0.68;
+      color: var(--pm-primary);
     }
   }
 }
 
-// Folder year chips (e.g. 2026 / 2025 under /Clips/)
+// Year filter chips on /Clips/
 .folder-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-bottom: 1.25rem;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1rem 0;
 
   .folder-chip {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.45rem 0.95rem !important;
+    padding: 0.25rem 0.7rem !important;
     background: var(--pm-entry) !important;
     border: 1px solid var(--pm-border);
-    border-radius: 8px !important;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--pm-primary);
-    transition: border-color 0.15s ease, transform 0.12s ease;
+    border-radius: 6px !important;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--pm-secondary);
+    transition: border-color 0.15s ease, color 0.15s ease;
 
     &:hover {
       border-color: var(--pm-tertiary);
-      transform: translateY(-1px);
-    }
-
-    .folder-chip-arrow {
-      color: var(--pm-secondary);
-      font-weight: 400;
+      color: var(--pm-primary);
     }
   }
 }
 
 .folder-count {
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   color: var(--pm-secondary);
-  margin: 0 0 1rem 0;
+  margin: 0 0 0.65rem 0;
 }
 
 // ----------------------------------------------------------------------------
-// 5. Article Reading View (Clean Editorial Typography)
+// 6. Article Reading View (Restrained Editorial Typography)
 // ----------------------------------------------------------------------------
 
 .breadcrumb-container {
-  margin-bottom: 0.5rem;
-  font-size: 0.84rem;
+  margin: 0 0 0.35rem 0;
+  font-size: 0.8rem;
   color: var(--pm-secondary);
 
   a {
@@ -506,34 +502,34 @@ body[data-slug="index"] {
 }
 
 h1.article-title {
-  font-size: 2.1rem;
+  font-size: 1.85rem;
   font-weight: 700;
-  line-height: 1.28;
-  letter-spacing: -0.025em;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
   color: var(--pm-primary);
-  margin: 0.35rem 0 0.6rem 0 !important;
+  margin: 0.2rem 0 0.45rem 0 !important;
 }
 
 .content-meta {
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   color: var(--pm-secondary);
-  margin: 0 0 1.25rem 0 !important;
+  margin: 0 0 1rem 0 !important;
 }
 
-// PaperMod Collapsible TOC Box
+// PaperMod Collapsible TOC Box (Subtle & Compact)
 details.toc {
-  background: var(--pm-entry);
+  background: transparent;
   border: 1px solid var(--pm-border);
-  border-radius: 8px;
-  padding: 0.75rem 1.1rem;
-  margin: 0.75rem 0 1.75rem 0;
+  border-radius: 6px;
+  padding: 0.55rem 0.9rem;
+  margin: 0.5rem 0 1.25rem 0;
 
   summary {
     cursor: pointer;
     list-style: none;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
     user-select: none;
 
     &::-webkit-details-marker {
@@ -542,16 +538,16 @@ details.toc {
 
     &::before {
       content: "▸";
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--pm-secondary);
       transition: transform 0.15s ease;
     }
 
     h3 {
       margin: 0;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      color: var(--pm-primary);
+      color: var(--pm-secondary);
     }
   }
 
@@ -560,23 +556,23 @@ details.toc {
   }
 
   ul {
-    margin: 0.75rem 0 0.25rem 0;
-    padding-left: 1.1rem;
+    margin: 0.55rem 0 0.15rem 0;
+    padding-left: 1rem;
     list-style: none;
 
     li {
-      margin: 0.32rem 0;
-      line-height: 1.5;
+      margin: 0.25rem 0;
+      line-height: 1.45;
 
       &.depth-2 {
-        padding-left: 1rem;
+        padding-left: 0.9rem;
       }
       &.depth-3 {
-        padding-left: 2rem;
+        padding-left: 1.8rem;
       }
 
       a {
-        font-size: 0.88rem;
+        font-size: 0.85rem;
         font-weight: 400;
         color: var(--pm-secondary);
         border: none;
@@ -591,35 +587,35 @@ details.toc {
 
 // Article Body
 article.popover-hint {
-  font-size: 1.02rem;
-  line-height: 1.82;
+  font-size: 0.98rem;
+  line-height: 1.78;
   color: var(--pm-content);
 
   p {
     color: var(--pm-content);
-    margin: 1.05rem 0;
+    margin: 0.9rem 0;
   }
 
   h2 {
-    font-size: 1.48rem;
+    font-size: 1.38rem;
     font-weight: 700;
     letter-spacing: -0.015em;
     color: var(--pm-primary);
-    margin: 2.2rem 0 0.85rem 0;
-    padding-bottom: 0.3rem;
+    margin: 1.85rem 0 0.7rem 0;
+    padding-bottom: 0.25rem;
     border-bottom: 1px solid var(--pm-border);
   }
 
   h3 {
-    font-size: 1.2rem;
+    font-size: 1.14rem;
     font-weight: 600;
     color: var(--pm-primary);
-    margin: 1.75rem 0 0.65rem 0;
+    margin: 1.5rem 0 0.55rem 0;
   }
 
   a {
     color: var(--pm-primary);
-    font-weight: 500;
+    font-weight: 450;
     background: transparent !important;
     padding: 0 !important;
     border-radius: 0 !important;
@@ -637,9 +633,9 @@ article.popover-hint {
   }
 
   blockquote:not(.callout) {
-    margin: 1.25rem 0;
-    padding: 0.2rem 0 0.2rem 1.15rem;
-    border-left: 3px solid var(--pm-tertiary);
+    margin: 1rem 0;
+    padding: 0.15rem 0 0.15rem 1rem;
+    border-left: 2px solid var(--pm-tertiary);
     color: var(--pm-secondary);
     p {
       color: var(--pm-secondary);
@@ -647,9 +643,9 @@ article.popover-hint {
   }
 
   img {
-    border-radius: 6px;
+    border-radius: 5px;
     border: 1px solid var(--pm-border);
-    margin: 1.25rem auto;
+    margin: 1rem auto;
     display: block;
     max-width: 100%;
     height: auto;
@@ -658,71 +654,77 @@ article.popover-hint {
   hr {
     border: none;
     border-top: 1px solid var(--pm-border);
-    margin: 2rem 0;
+    margin: 1.5rem 0;
   }
 
   pre {
     background: var(--pm-entry) !important;
     border: 1px solid var(--pm-border);
-    border-radius: 8px;
-    padding: 1rem 1.15rem;
+    border-radius: 6px;
+    padding: 0.9rem 1.05rem;
   }
 
   code:not(pre code) {
     background: var(--pm-code-bg);
     color: var(--pm-primary);
     border-radius: 4px;
-    padding: 0.15em 0.4em;
-    font-size: 0.88em;
+    padding: 0.12em 0.35em;
+    font-size: 0.86em;
   }
 }
 
-// Obsidian Callouts (AI 解读 box) — Styled in serene PaperMod editorial look
+// AI Summary Callout — Ultra-Restrained Monochrome Blockquote Style
 blockquote.callout {
-  background-color: var(--pm-entry) !important;
-  border: 1px solid var(--pm-border) !important;
-  border-left: 3px solid var(--pm-secondary) !important;
-  border-radius: 8px !important;
-  padding: 0.85rem 1.2rem !important;
-  margin: 1.25rem 0 1.75rem 0 !important;
+  background-color: var(--pm-callout-bg) !important;
+  border: none !important;
+  border-left: 2px solid var(--pm-tertiary) !important;
+  border-radius: 0 4px 4px 0 !important;
+  padding: 0.6rem 1rem !important;
+  margin: 0.85rem 0 1.4rem 0 !important;
 
   & > .callout-title {
-    color: var(--pm-primary) !important;
+    color: var(--pm-secondary) !important;
     font-weight: 600;
-    font-size: 0.94rem;
-    padding: 0.2rem 0 !important;
-    gap: 8px;
+    font-size: 0.84rem;
+    padding: 0.1rem 0 0.35rem 0 !important;
+    gap: 6px;
 
     .callout-icon {
-      --color: var(--pm-secondary);
+      display: none !important;
     }
   }
 
   .callout-content {
-    font-size: 0.94rem;
-    line-height: 1.75;
-    color: var(--pm-content);
+    font-size: 0.9rem;
+    line-height: 1.72;
+    color: var(--pm-secondary);
 
     p,
     li {
-      color: var(--pm-content);
+      color: var(--pm-secondary);
+      margin: 0.45rem 0;
+    }
+
+    strong {
+      color: var(--pm-primary);
+      font-weight: 600;
     }
   }
 }
 
 // Tags pills
 ul.tags {
-  gap: 0.45rem;
-  margin: 0.5rem 0 1.25rem 0;
+  gap: 0.4rem;
+  margin: 0.4rem 0 1rem 0;
 
   a.internal.tag-link {
-    background: var(--pm-entry) !important;
+    background: transparent !important;
     border: 1px solid var(--pm-border);
     color: var(--pm-secondary);
-    font-size: 0.8rem;
-    font-weight: 500;
-    padding: 0.2rem 0.6rem !important;
-    border-radius: 6px !important;
+    font-size: 0.78rem;
+    font-weight: 450;
+    padding: 0.15rem 0.5rem !important;
+    border-radius: 5px !important;
 
     &:hover {
       color: var(--pm-primary);
@@ -731,20 +733,20 @@ ul.tags {
   }
 }
 
-// Backlinks section at bottom of article
+// Backlinks section
 .backlinks {
-  margin-top: 1.5rem;
-  padding: 1.1rem 1.25rem;
-  background: var(--pm-entry);
+  margin-top: 1.25rem;
+  padding: 0.85rem 1rem;
+  background: transparent;
   border: 1px solid var(--pm-border);
-  border-radius: 8px;
+  border-radius: 6px;
 
   h3 {
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--pm-secondary);
-    margin: 0 0 0.65rem 0;
+    margin: 0 0 0.5rem 0;
   }
 
   ul {
@@ -752,8 +754,8 @@ ul.tags {
     li a {
       background: transparent !important;
       color: var(--pm-primary);
-      font-weight: 500;
-      font-size: 0.92rem;
+      font-weight: 450;
+      font-size: 0.9rem;
     }
   }
 }
@@ -761,41 +763,21 @@ ul.tags {
 .center > hr {
   border: none;
   border-top: 1px solid var(--pm-border);
-  margin: 2.25rem 0 1.5rem 0;
+  margin: 1.5rem 0 1rem 0;
 }
 
-// Responsive tweaks
 @media all and (max-width: 600px) {
-  header {
-    padding: 1.1rem 0 0.7rem 0;
-    .page-title {
-      font-size: 1.25rem !important;
-    }
+  .clip-list-item {
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.5rem 0;
   }
 
-  .paper-nav-links {
-    gap: 0.9rem;
-    .paper-nav-link {
-      font-size: 0.88rem;
-    }
-  }
-
-  .home-info {
-    min-height: 140px;
-    margin: 0.25rem 0 1.75rem 0;
-    .home-info-header h1 {
-      font-size: 1.8rem;
-    }
-  }
-
-  .post-entry {
-    padding: 18px 18px;
-    .entry-header h2 {
-      font-size: 1.12rem;
-    }
+  .home-info .home-info-header h1 {
+    font-size: 1.65rem;
   }
 
   h1.article-title {
-    font-size: 1.68rem;
+    font-size: 1.55rem;
   }
 }

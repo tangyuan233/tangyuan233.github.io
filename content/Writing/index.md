@@ -1,5 +1,3 @@
 ---
-title: Writing · 个人写作
+title: Writing
 ---
-
-我自己写下的随笔、项目复盘与主题研究。

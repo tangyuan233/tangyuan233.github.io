@@ -2,10 +2,17 @@ import readingTime from "reading-time"
 import { FullSlug, resolveRelative } from "../util/path"
 import { QuartzPluginData } from "../plugins/vfile"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
-import { Date as QuartzDate, getDate } from "./Date"
+import { getDate } from "./Date"
 import { byDateAndAlphabetical } from "./PageList"
 
-export function formatExcerpt(page: QuartzPluginData, maxLen = 140): string {
+export function formatIsoDate(date: Date): string {
+  const y = date.getFullYear()
+  const m = String(date.getMonth() + 1).padStart(2, "0")
+  const d = String(date.getDate()).padStart(2, "0")
+  return `${y}-${m}-${d}`
+}
+
+export function formatExcerpt(page: QuartzPluginData, maxLen = 130): string {
   const fmDesc =
     typeof page.frontmatter?.description === "string" ? page.frontmatter.description.trim() : ""
   if (fmDesc) {
@@ -15,7 +22,6 @@ export function formatExcerpt(page: QuartzPluginData, maxLen = 140): string {
   const source = page.text || page.description || ""
   if (!source) return ""
 
-  // If the article has an AI summary block, pull the summary paragraph directly
   const summaryMatch = source.match(/摘要\s*[:：]\s*\n?([\s\S]+?)(?:\n\s*(?:要点总结|客观性检查)|$)/)
   let cleaned = summaryMatch ? summaryMatch[1] : source
 
@@ -42,7 +48,7 @@ interface Options {
 export default ((opts?: Options) => {
   const heroTitle = opts?.title ?? "Hi there!"
   const heroSubtitle = opts?.subtitle ?? "May the force be with you."
-  const clipsLimit = opts?.clipsLimit ?? 10
+  const clipsLimit = opts?.clipsLimit ?? 12
 
   const PaperHome: QuartzComponent = ({ allFiles, fileData, cfg }: QuartzComponentProps) => {
     const sorter = byDateAndAlphabetical(cfg)
@@ -64,39 +70,6 @@ export default ((opts?: Options) => {
           (f.slug!.startsWith("Clips/") || f.slug!.startsWith("Cabinet/Clippings/")),
       )
       .sort(sorter)
-
-    const renderCard = (page: QuartzPluginData, badge: string) => {
-      const title = page.frontmatter?.title ?? page.slug
-      const excerpt = formatExcerpt(page, 145)
-      const author =
-        typeof page.frontmatter?.author === "string" ? page.frontmatter.author.trim() : ""
-      const minutes = page.text ? Math.max(1, Math.ceil(readingTime(page.text).minutes)) : null
-      const href = resolveRelative(fileData.slug!, page.slug!)
-
-      return (
-        <article class="post-entry">
-          <header class="entry-header">
-            <h2>{title}</h2>
-          </header>
-          {excerpt && (
-            <div class="entry-content">
-              <p>{excerpt}</p>
-            </div>
-          )}
-          <footer class="entry-footer">
-            {page.dates && (
-              <span>
-                <QuartzDate date={getDate(cfg, page)!} locale={cfg.locale} />
-              </span>
-            )}
-            {minutes && <span>{minutes} 分钟阅读</span>}
-            {author && author !== "L.Tang" && <span>{author}</span>}
-            <span class="entry-badge">{badge}</span>
-          </footer>
-          <a class="entry-link internal" aria-label={title} href={href}></a>
-        </article>
-      )
-    }
 
     return (
       <div class="paper-home">
@@ -179,11 +152,37 @@ export default ((opts?: Options) => {
                 href={resolveRelative(fileData.slug!, "Writing/index" as FullSlug)}
                 class="internal paper-section-more"
               >
-                全部 ({writingPages.length}) →
+                All ({writingPages.length}) →
               </a>
             </div>
             <div class="post-entries">
-              {writingPages.slice(0, 5).map((p) => renderCard(p, "Writing"))}
+              {writingPages.slice(0, 5).map((page) => {
+                const title = page.frontmatter?.title ?? page.slug
+                const excerpt = formatExcerpt(page, 130)
+                const minutes = page.text
+                  ? Math.max(1, Math.ceil(readingTime(page.text).minutes))
+                  : null
+                const href = resolveRelative(fileData.slug!, page.slug!)
+                const d = page.dates ? getDate(cfg, page) : null
+
+                return (
+                  <article class="post-entry">
+                    <header class="entry-header">
+                      <h2>{title}</h2>
+                    </header>
+                    {excerpt && (
+                      <div class="entry-content">
+                        <p>{excerpt}</p>
+                      </div>
+                    )}
+                    <footer class="entry-footer">
+                      {d && <span>{formatIsoDate(d)}</span>}
+                      {minutes && <span>{minutes} min</span>}
+                    </footer>
+                    <a class="entry-link internal" aria-label={title} href={href}></a>
+                  </article>
+                )
+              })}
             </div>
           </section>
         )}
@@ -191,27 +190,29 @@ export default ((opts?: Options) => {
         {clipPages.length > 0 && (
           <section class="paper-section">
             <div class="paper-section-head">
-              <span class="paper-section-label">Clips · 精选剪藏</span>
+              <span class="paper-section-label">Clips</span>
               <a
                 href={resolveRelative(fileData.slug!, "Clips/index" as FullSlug)}
                 class="internal paper-section-more"
               >
-                全部 ({clipPages.length}) →
+                All ({clipPages.length}) →
               </a>
             </div>
-            <div class="post-entries">
-              {clipPages.slice(0, clipsLimit).map((p) => renderCard(p, "Clips"))}
-            </div>
-            {clipPages.length > clipsLimit && (
-              <div class="paper-more-wrap">
-                <a
-                  href={resolveRelative(fileData.slug!, "Clips/index" as FullSlug)}
-                  class="internal paper-more-btn"
-                >
-                  浏览全部 {clipPages.length} 篇剪藏 →
-                </a>
-              </div>
-            )}
+            <ul class="clip-list">
+              {clipPages.slice(0, clipsLimit).map((page) => {
+                const title = page.frontmatter?.title ?? page.slug
+                const d = page.dates ? getDate(cfg, page) : null
+                const href = resolveRelative(fileData.slug!, page.slug!)
+                return (
+                  <li class="clip-list-item">
+                    {d && <time class="clip-date">{formatIsoDate(d)}</time>}
+                    <a href={href} class="internal clip-link">
+                      {title}
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
           </section>
         )}
       </div>
